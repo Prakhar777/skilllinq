@@ -1,7 +1,7 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./App.css";
 import User from "./getuser/User.jsx";
-import AddUser from "./adduser/addUser.jsx";
+import AddUser from "./adduser/AddUser.jsx";
 import UpdateUser from "./updateUser/updateUser.jsx";
 function App() {
   const route = createBrowserRouter([
