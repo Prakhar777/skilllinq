@@ -14,6 +14,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
+const API = import.meta.env.VITE_API_URL;
 const AddUser = () => {
   const users = {
     name: "",
@@ -31,7 +32,8 @@ const AddUser = () => {
   const submitForm = async (e) => {
     e.preventDefault();
     await axios
-      .post("http://localhost:8000/api/user", user)
+      .post(`${API}api/user`, user)
+      //.post("http://localhost:8000/api/test", user)
       .then((response) => {
         toast.success(response.data.message, { position: "top-right" });
         // console.log("User created successfully");

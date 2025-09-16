@@ -3,12 +3,14 @@ import React, { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
+const API = import.meta.env.VITE_API_URL;
 const User = () => {
   const [users, setUsers] = useState([]);
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get("http://localhost:8000/api/users");
+        const response = await axios.get(`${API}api/users`);
+        // const response = await axios.get("http://localhost:8000/api/users");
         setUsers(response.data);
       } catch (error) {
         console.log("Error in fetching data", error);
@@ -19,7 +21,8 @@ const User = () => {
 
   const deleteUser = async (userId) => {
     await axios
-      .delete(`http://localhost:8000/api/delete/user/${userId}`)
+      .delete(`${API}api/delete/user/${userId}`)
+      //.delete(`http://localhost:8000/api/delete/user/${userId}`)
       .then((response) => {
         setUsers((prevUser) => prevUser.filter((user) => user._id !== userId));
         toast.success(response.data.message, { position: "top-right" });
