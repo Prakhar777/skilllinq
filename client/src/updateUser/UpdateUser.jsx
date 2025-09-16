@@ -32,7 +32,7 @@ const UpdateUser = () => {
 
   useEffect(() => {
     axios
-      .get(`${API}api/user/${id}`)
+      .get(`${API}/api/user/${id}`)
       //.get(`http://localhost:8000/api/user/${id}`)
       .then((response) => {
         setUser(response.data);
@@ -45,7 +45,7 @@ const UpdateUser = () => {
   const submitForm = async (e) => {
     e.preventDefault();
     await axios
-      .put(`${API}api/update/user/${id}`, user)
+      .put(`${API}/api/update/user/${id}`, user)
       //.put(`http://localhost:8000/api/update/user/${id}`, user)
       .then((response) => {
         toast.success(response.data.message, { position: "top-right" });

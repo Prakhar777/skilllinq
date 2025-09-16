@@ -32,7 +32,7 @@ const AddUser = () => {
   const submitForm = async (e) => {
     e.preventDefault();
     await axios
-      .post(`${API}api/user`, user)
+      .post(`${API}/api/user`, user)
       //.post("http://localhost:8000/api/test", user)
       .then((response) => {
         toast.success(response.data.message, { position: "top-right" });
